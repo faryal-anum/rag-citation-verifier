@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rag-citation-verifier"
+version = "1.0.0"
+description = "Dependency free claim level citation and grounding verifier for RAG answers: supported, partial and unsupported classification, citation precision and recall, groundedness score and release gate."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "Faryal Anum" }]
+keywords = [
+    "rag",
+    "retrieval-augmented-generation",
+    "llm-evaluation",
+    "citation-verification",
+    "groundedness",
+    "trustworthy-ai",
+    "hallucination-detection",
+]
+dependencies = []
+
+[project.scripts]
+rag-citation-verifier = "rag_citation_verifier.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
