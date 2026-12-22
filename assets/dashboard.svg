@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" font-family="'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0f172a"/>
+      <stop offset="1" stop-color="#1e1b4b"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#38bdf8"/>
+      <stop offset="1" stop-color="#a78bfa"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="675" fill="url(#bg)"/>
+  <rect x="0" y="0" width="1200" height="6" fill="url(#accent)"/>
+
+  <text x="56" y="74" font-size="34" font-weight="700" fill="#f1f5f9">RAG Citation Verifier</text>
+  <text x="56" y="104" font-size="16" fill="#94a3b8">Claim level grounding check of an LLM answer against its retrieved sources</text>
+  <rect x="1004" y="44" width="140" height="40" rx="20" fill="#b45309"/>
+  <text x="1074" y="70" font-size="17" font-weight="700" fill="#ffffff" text-anchor="middle">GATE: WARN</text>
+
+  <!-- Score card -->
+  <rect x="56" y="132" width="300" height="216" rx="18" fill="#1e293b" stroke="#334155"/>
+  <text x="84" y="170" font-size="13" letter-spacing="2" fill="#94a3b8">GROUNDEDNESS</text>
+  <text x="84" y="238" font-size="64" font-weight="800" fill="#f8fafc">60.8</text>
+  <text x="232" y="238" font-size="20" fill="#94a3b8">/ 100</text>
+  <rect x="84" y="262" width="244" height="12" rx="6" fill="#334155"/>
+  <rect x="84" y="262" width="148" height="12" rx="6" fill="#f59e0b"/>
+  <text x="84" y="306" font-size="14" fill="#cbd5e1">Pass threshold 80 · 1 unsupported claim</text>
+  <text x="84" y="330" font-size="14" fill="#cbd5e1">blocks the release gate</text>
+
+  <!-- Metric cards -->
+  <g>
+    <rect x="380" y="132" width="244" height="100" rx="18" fill="#1e293b" stroke="#334155"/>
+    <text x="406" y="166" font-size="12" letter-spacing="2" fill="#94a3b8">CITATION PRECISION</text>
+    <text x="406" y="210" font-size="36" font-weight="700" fill="#38bdf8">0.75</text>
+    <rect x="648" y="132" width="244" height="100" rx="18" fill="#1e293b" stroke="#334155"/>
+    <text x="674" y="166" font-size="12" letter-spacing="2" fill="#94a3b8">CITATION RECALL</text>
+    <text x="674" y="210" font-size="36" font-weight="700" fill="#a78bfa">0.60</text>
+    <rect x="916" y="132" width="228" height="100" rx="18" fill="#1e293b" stroke="#334155"/>
+    <text x="942" y="166" font-size="12" letter-spacing="2" fill="#94a3b8">SOURCE COVERAGE</text>
+    <text x="942" y="210" font-size="36" font-weight="700" fill="#34d399">0.67</text>
+
+    <rect x="380" y="248" width="764" height="100" rx="18" fill="#1e293b" stroke="#334155"/>
+    <text x="406" y="282" font-size="12" letter-spacing="2" fill="#94a3b8">CLAIMS BY STATUS</text>
+    <rect x="406" y="298" width="288" height="22" rx="11" fill="#22c55e"/>
+    <rect x="698" y="298" width="288" height="22" rx="11" fill="#f59e0b"/>
+    <rect x="990" y="298" width="128" height="22" rx="11" fill="#ef4444"/>
+    <text x="406" y="340" font-size="14" fill="#cbd5e1">2 supported</text>
+    <text x="698" y="340" font-size="14" fill="#cbd5e1">2 partial</text>
+    <text x="990" y="340" font-size="14" fill="#cbd5e1">1 unsupported</text>
+  </g>
+
+  <!-- Claim rows -->
+  <rect x="56" y="372" width="1088" height="248" rx="18" fill="#111c30" stroke="#334155"/>
+  <text x="84" y="408" font-size="13" letter-spacing="2" fill="#94a3b8">CLAIM LEVEL EVIDENCE · SAMPLE CASE</text>
+  <g font-size="15">
+    <circle cx="96" cy="440" r="7" fill="#22c55e"/>
+    <text x="116" y="446" fill="#e2e8f0">Retrieval grounds answers in retrieved documents [1]</text>
+    <text x="1116" y="446" fill="#22c55e" font-weight="700" text-anchor="end">supported · 0.91</text>
+
+    <circle cx="96" cy="482" r="7" fill="#f59e0b"/>
+    <text x="116" y="488" fill="#e2e8f0">Accuracy raised by 42 percent [2] — source says 24</text>
+    <text x="1116" y="488" fill="#f59e0b" font-weight="700" text-anchor="end">partial · number mismatch</text>
+
+    <circle cx="96" cy="524" r="7" fill="#22c55e"/>
+    <text x="116" y="530" fill="#e2e8f0">Evaluation covered 1,200 questions [2]</text>
+    <text x="1116" y="530" fill="#22c55e" font-weight="700" text-anchor="end">supported · 0.89</text>
+
+    <circle cx="96" cy="566" r="7" fill="#f59e0b"/>
+    <text x="116" y="572" fill="#e2e8f0">Reviewers preferred cited answers — no citation marker</text>
+    <text x="1116" y="572" fill="#f59e0b" font-weight="700" text-anchor="end">partial · missing citation</text>
+
+    <circle cx="96" cy="608" r="7" fill="#ef4444"/>
+    <text x="116" y="614" fill="#e2e8f0">Infrastructure cost cut by 90 percent overnight [3]</text>
+    <text x="1116" y="614" fill="#ef4444" font-weight="700" text-anchor="end">unsupported · 0.00</text>
+  </g>
+  <text x="56" y="652" font-size="13" fill="#64748b">Deterministic lexical verification · JSON, Markdown and HTML reports · no external dependencies</text>
+</svg>
